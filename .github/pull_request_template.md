@@ -1,0 +1,4 @@
+- [ ] What this changes and why
+- [ ] Tested on a device (say which), or marked untested
+- [ ] `rpmlint` and `mock` results
+- [ ] Signed-off-by on every commit
