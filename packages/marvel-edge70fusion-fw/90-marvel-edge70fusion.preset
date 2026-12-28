@@ -1,0 +1,2 @@
+enable msm-firmware-loader.service
+enable msm-firmware-loader-unpack.service

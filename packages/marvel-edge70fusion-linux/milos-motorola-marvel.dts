@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Motorola Edge 70 Fusion (marvel, XT2605-2, SM7635).
+ *
+ * DRAFT, UNTESTED. This is a skeleton, not a bootable board description.
+ * Marks: CONFIRMED (read in a source), INFERRED, UNKNOWN.
+ * "Analysis" is edge70fusion/spec/ANALYSIS.md in SmechMobile's notes.
+ */
+
+/dts-v1/;
+
+#include "milos.dtsi"
+
+/ {
+	model = "Motorola Edge 70 Fusion";
+	compatible = "motorola,marvel", "qcom,milos";
+	chassis-type = "handset";
+
+	/*
+	 * INFERRED: the stock bootloader is likely to need these to pick a DTB.
+	 * Values CONFIRMED in vendor volcano-marvel-evb-overlay.dts 6-10.
+	 * qcom,msm-id = <636 0x10000>, <640 0x10000>, <641 0x10000>, <712 0x10000>;
+	 * qcom,board-id = <0x41 0x9000>;
+	 */
+
+	aliases {
+		/* CONFIRMED: vendor stdout-path, volcano.dtsi 29, 42 */
+		serial0 = &uart5;
+	};
+
+	chosen {
+		stdout-path = "serial0:115200n8";
+	};
+};
+
+/* CONFIRMED: se5 at 0xa94000, uart5 in mainline milos.dtsi */
+&uart5 {
+	status = "okay";
+};
+
+/*
+ * TODO, in this order (Analysis section 17):
+ * - memory and reserved-memory map               (UNKNOWN until compared)
+ * - &tlmm gpio-reserved-ranges                   (UNKNOWN: do NOT copy the FP6 list
+ *   unverified; reading a protected pin can fault the kernel)
+ * - regulators, ramoops, UFS, USB 2, buttons
+ */

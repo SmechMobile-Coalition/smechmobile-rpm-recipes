@@ -1,0 +1,3 @@
+This package ships no firmware. Files already on the phone are loaded by
+msm-firmware-loader, which mounts its partitions read-only.
+Not tested on the device.
